@@ -1,35 +1,53 @@
-Community Detection: Leiden vs Louvain vs Label Propagation
+# Community Detection: Leiden vs Louvain vs Label Propagation
 
-Course Topic: 8 — Community Detection
+**Course Topic:** 8 — Community Detection
 
-An experimental study comparing community detection algorithms in terms of quality, execution time, scalability, and implementation sensitivity.
+An experimental study comparing Leiden, Louvain, and Label Propagation algorithms in terms of community detection quality, execution time, scalability, and implementation sensitivity.
 
-Project Overview
+## Project Overview
 
-This project evaluates three community detection algorithms:
+This project investigates the performance of three community detection algorithms:
 
-* Leiden
-* Louvain
-* Label Propagation (LPA)
+- **Leiden**
+- **Louvain**
+- **Label Propagation (LPA)**
 
-It also includes custom C++17 implementations of Louvain and Label Propagation as textbook baselines.
+In addition to the library-based algorithms, the project includes custom C++17 implementations of Louvain and Label Propagation as textbook baselines.
 
-The experiments cover synthetic LFR benchmark graphs and real-world network datasets, with separate training and held-out evaluation instances.
+The experimental evaluation uses synthetic LFR benchmark graphs and real-world network datasets. The study separates training instances from held-out evaluation instances to avoid tuning on test data.
 
-Repository Structure
+## Repository Structure
 
+```text
 community-detection-project/
 │
 ├── paper/
 │   ├── paper.tex
 │   ├── paper.pdf
-│   └── LIPIcs class and required files
+│   ├── lipics-v2021.cls
+│   ├── cc-by.pdf
+│   ├── lipics-logo-bw.pdf
+│   └── orcid.pdf
 │
 ├── results/
-│   ├── CSV result tables
-│   ├── statistical test results
+│   ├── ablation.csv
+│   ├── ablation_lpa.csv
+│   ├── raw_lfrheld.csv
+│   ├── raw_lfrmu.csv
+│   ├── raw_real.csv
+│   ├── table_lfrheld.csv
+│   ├── table_real.csv
+│   ├── table_scaling.csv
+│   ├── table_tuning_effect.csv
+│   ├── wilcoxon_holm.csv
+│   ├── scaling_slopes.json
+│   ├── tuning_raw.csv
+│   ├── tuning_summary.csv
+│   ├── tuned.json
+│   ├── stats_log.txt
+│   ├── test_log.txt
 │   ├── figures
-│   └── LaTeX tables
+│   └── generated LaTeX tables
 │
 ├── src/
 │   ├── community.cpp
@@ -47,85 +65,146 @@ community-detection-project/
 ├── Makefile
 ├── README.md
 └── .gitignore
+```
 
-Dataset
+## Dataset
 
-The project uses synthetic LFR benchmark graphs and four real-world network datasets.
+The project uses two types of network datasets:
 
-The real-world graphs are downloaded automatically from GitHub during execution.
+1. **Synthetic datasets:** LFR benchmark graphs generated with controlled community structures and mixing parameters.
+2. **Real-world datasets:** Four real-world network graphs downloaded automatically from GitHub during execution.
 
-Additional dataset files:
+The additional dataset files used in the experiments are available here:
 
-Download Dataset
+**[Download Dataset](ADD_GOOGLE_DRIVE_LINK_HERE)**
 
-Replace the link above with the Google Drive sharing link for the dataset archive.
+Replace the placeholder above with the Google Drive sharing link to the dataset archive.
 
-Algorithms and Implementation
+## Algorithms and Implementation
 
-* src/community.cpp: Custom C++17 implementations of Louvain and Label Propagation.
-* src/configs.py: Algorithm tuning configurations and parameter grids.
-* src/tune.py: Parameter tuning using training instances only.
-* src/evaluate.py: Held-out evaluation using 7 repetitions.
-* src/ablation.py and src/ablation_lpa.py: Ablation experiments.
-* src/stats.py: Wilcoxon signed-rank tests with Holm correction on independent LFR graphs.
-* src/test_correctness.py: 24 correctness checks.
+### Leiden
 
-Experimental Design
+A community detection algorithm designed to improve community connectivity and partition quality.
 
-The experiments use separate random seeds to maintain reproducibility:
+### Louvain
 
-Experiment	Seeds
-Training LFR	101–105
-Held-out LFR (μ = 0.3)	201–215
-Held-out LFR (μ = 0.5)	301–315
-Scaling series	7 + n
-Evaluation runs	1000 + rep
-Tuning runs	5000 + rep
+A modularity-based community detection algorithm.
 
-Parameter tuning is performed exclusively on training instances. Held-out instances are reserved for evaluation.
+### Label Propagation (LPA)
 
-Requirements
+A community detection algorithm that assigns labels based on the labels of neighboring nodes.
 
-* Python 3
-* C++17 compiler (g++)
-* pdflatex
-* Internet connection for downloading the four real-world graphs
+### Custom C++ Implementations
 
-Install the Python dependencies:
+The project also provides custom C++17 implementations:
 
+- `src/community.cpp`: Own Louvain and Label Propagation implementations.
+- `src/configs.py`: Algorithm configurations and tuning grids.
+- `src/common.py`: Shared utilities used by the experimental pipeline.
+
+## Experimental Pipeline
+
+The project is organized into separate stages:
+
+| File | Description |
+|---|---|
+| `src/prepare_data.py` | Prepares the datasets used in the experiments. |
+| `src/tune.py` | Performs parameter tuning using training instances only. |
+| `src/evaluate.py` | Evaluates the algorithms on held-out instances using 7 repetitions. |
+| `src/ablation.py` | Runs Louvain ablation experiments. |
+| `src/ablation_lpa.py` | Runs Label Propagation ablation experiments. |
+| `src/stats.py` | Performs statistical analysis using Holm-corrected Wilcoxon tests on independent LFR graphs. |
+| `src/test_correctness.py` | Runs 24 correctness checks. |
+
+## Experimental Design and Random Seeds
+
+Fixed random seeds are used to support reproducibility.
+
+| Experiment | Seeds |
+|---|---|
+| Training LFR | 101–105 |
+| Held-out LFR (μ = 0.3) | 201–215 |
+| Held-out LFR (μ = 0.5) | 301–315 |
+| Scaling series | 7 + n |
+| Evaluation runs | 1000 + rep |
+| Tuning runs | 5000 + rep |
+
+Parameter tuning is performed on training instances only. Held-out instances are reserved for the final evaluation.
+
+## Requirements
+
+The following tools are required:
+
+- Python 3
+- C++17 compiler (`g++`)
+- `pdflatex`
+- Internet connection to download the four real-world graphs from GitHub
+
+Python dependencies are listed in `requirements.txt`.
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone YOUR_REPOSITORY_URL
+cd community-detection-project
+```
+
+Install the required Python packages:
+
+```bash
 pip install -r requirements.txt
+```
 
-Running the Project
+## Running the Experiments
 
-To regenerate the experimental results, tables, figures, and paper PDF:
+To regenerate all experimental results, tables, figures, and the paper PDF, run:
 
+```bash
 make all
+```
 
-Note: This command reruns the complete experimental pipeline and may overwrite existing results.
+**Important:** This command regenerates the complete experimental pipeline and may overwrite existing results.
 
 To run the correctness checks separately:
 
+```bash
 python src/test_correctness.py
+```
 
-Results and Paper
+The test suite contains 24 correctness checks.
 
-The results/ directory contains the experimental outputs, including:
+## Results
 
-* Algorithm performance tables.
-* LFR benchmark results.
-* Real-world network results.
-* Scaling experiments.
-* Ablation results.
-* Statistical test outputs.
-* Experimental figures.
+The `results/` directory contains the outputs of the experiments, including:
 
-The complete research paper is available here:
+- LFR held-out evaluation results.
+- Real-world network evaluation results.
+- Scaling experiment results.
+- Ablation experiment results.
+- Parameter tuning results.
+- Wilcoxon statistical tests with Holm correction.
+- Generated tables and figures.
+- Execution logs and scaling statistics.
 
-* Paper PDF
-* LaTeX Source
+## Research Paper
 
-Please refer to the paper’s Limitations section for the scope and limitations of the study.
+The complete research paper is included in the `paper/` directory.
 
-Reproducibility
+- **PDF:** `paper/paper.pdf`
+- **LaTeX source:** `paper/paper.tex`
 
-The project uses fixed random seeds and separates training, tuning, and held-out evaluation to support reproducibility and reduce evaluation bias.
+The paper presents the experimental methodology, results, statistical analysis, and discussion.
+
+Please refer to the **Limitations** section of the paper for what the study does and does not demonstrate.
+
+## Reproducibility
+
+The experiments use fixed random seeds and separate training, tuning, and held-out evaluation instances.
+
+This separation helps prevent data leakage from held-out instances into parameter tuning and supports reproducible comparisons.
+
+## License and Acknowledgments
+
+The paper uses the included LIPIcs document class and its associated files. Please refer to the original licenses and notices included in the `paper/` directory.
