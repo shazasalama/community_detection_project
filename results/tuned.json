@@ -1,0 +1,18 @@
+{
+ "LabelProp": {
+  "thr": "default",
+  "maxit": 5
+ },
+ "LabelProp-own": {},
+ "Leiden": {
+  "gamma": 1.0,
+  "iterations": 3
+ },
+ "Louvain": {
+  "gamma": 2.0,
+  "refine": true
+ },
+ "Louvain-own": {
+  "gamma": 1.0
+ }
+}

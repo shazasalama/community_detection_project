@@ -1,0 +1,237 @@
+\documentclass[a4paper,UKenglish,cleveref,autoref]{lipics-v2021}
+\hideLIPIcs
+\usepackage{booktabs,graphicx,array}
+\graphicspath{{results/}}
+
+\title{Leiden, Louvain or Label Propagation? An Experimental Study of Community Detection Quality, Speed and Implementation Sensitivity}
+\titlerunning{Leiden, Louvain or Label Propagation?}
+
+\author{Mohamed Ekramy Abd El-Aty}{Faculty of Artificial Intelligence, Kafrelsheikh University, Egypt}{}{}{}
+\author{Anas Ashraf El-Kholy}{Faculty of Artificial Intelligence, Kafrelsheikh University, Egypt}{}{}{}
+\author{Shaza Youssef Salama}{Faculty of Artificial Intelligence, Kafrelsheikh University, Egypt}{}{}{}
+\author{Khadija Osama El-Shaarawy}{Faculty of Artificial Intelligence, Kafrelsheikh University, Egypt}{}{}{}
+\author{Hana Mohamed El-Aragawy}{Faculty of Artificial Intelligence, Kafrelsheikh University, Egypt}{}{}{}
+\authorrunning{Abd El-Aty et al.}
+\Copyright{Mohamed Ekramy Abd El-Aty, Anas Ashraf El-Kholy, Shaza Youssef Salama, Khadija Osama El-Shaarawy, and Hana Mohamed El-Aragawy}
+
+\ccsdesc[500]{Theory of computation~Graph algorithms analysis}
+\keywords{community detection, modularity, Leiden, Louvain, label propagation, experimental algorithmics}
+\newcommand{\RunningTitle}{Leiden, Louvain or Label Propagation?}
+\makeatletter
+\def\ps@paperstyle{%
+  \def\@oddhead{%
+    \small\sffamily\bfseries
+    \RunningTitle\hfil
+  }%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{%
+    \vspace{12pt}%
+    \hfil\small\thepage\hfil
+  }%
+  \let\@evenfoot\@oddfoot
+}
+\let\ps@plain\ps@paperstyle
+\makeatother
+\setlength{\headheight}{14pt}
+\setlength{\footskip}{30pt}
+
+\begin{document}
+\pagestyle{paperstyle}
+\nolinenumbers
+\maketitle
+
+\begin{abstract}
+Community detection is a basic task in network analysis, and Louvain, Leiden and label propagation (LPA) are its most widely used algorithms. We ask whether Leiden and Louvain give better communities than LPA for the extra running time. We compare NetworKit implementations of all three, plus our own C++ implementations of Louvain and LPA as textbook baselines. Parameters are tuned on training instances and every claim is checked on held-out instances: two real labelled graphs (13.7k and 34.5k nodes) and 30 independent LFR graphs (20k nodes), with seven repetitions for each main experimental configuration and Holm-corrected Wilcoxon tests over independent graphs. On LFR graphs with mixing $\mu=0.3$, Leiden, Louvain and our LPA reach almost the same modularity (0.665, 0.665, 0.665), but Leiden is about 2.8--4.2$\times$ slower than the Louvain implementations. The main finding is a warning: NetworKit's LPA collapses to one community at $\mu=0.5$ (NMI 0.00) while our LPA reaches NMI 0.98, so conclusions about ``LPA'' depend strongly on the implementation. Parameters tuned on a mixed training set transferred to one instance family but not to the other.
+\end{abstract}
+
+\section{Introduction}
+Community detection looks for groups of nodes that are densely connected inside and sparsely connected to the rest. Louvain~\cite{blondel2008} greedily maximises modularity~\cite{newman2004}; Leiden~\cite{traag2019} adds a refinement phase that guarantees connected communities; LPA~\cite{raghavan2007} lets labels spread along edges and runs in near-linear time without an explicit objective. Practitioners often pick one by habit, and the cost--quality trade-off is rarely measured with proper statistics.
+
+\textbf{Research question.} \emph{Do Leiden and Louvain give better communities than label propagation for the extra running time, measured by modularity and agreement with ground truth, and does the answer depend on the implementation?}
+
+\textbf{Contributions.}
+\begin{itemize}
+\item A reproducible harness (one \texttt{make} command) with correctness tests, train/held-out separation and 48 Holm-corrected paired tests whose unit of replication is an \emph{independent} LFR graph.
+\item Own C++ Louvain and LPA, validated against an independent modularity computation and against NetworKit (equal modularity and speed within noise).
+\item Evidence that LPA results are implementation-dependent: two LPAs differ by 0.98 NMI at $\mu=0.5$, and an ablation excludes one candidate cause.
+\item Evidence that parameter tuning on a mixed training set does not transfer between real labelled graphs and LFR graphs.
+\end{itemize}
+
+\section{Related work}
+\textit{Algorithms.} Louvain~\cite{blondel2008} and its successor Leiden~\cite{traag2019}, which showed that Louvain can return badly connected communities. LPA~\cite{raghavan2007} is the fastest of the three but non-deterministic; Staudt and Meyerhenke~\cite{staudt2016} engineered parallel versions (PLM, PLP) in NetworKit, which we use.
+\textit{Quality measures and their limits.} Modularity~\cite{newman2004} suffers from a resolution limit~\cite{fortunato2007} and from many near-degenerate optima~\cite{good2010}; we therefore also report NMI against labels.
+\textit{Comparative studies and benchmarks.} Danon et al.~\cite{danon2005} and Lancichinetti and Fortunato~\cite{lancichinetti2009} compared methods on synthetic graphs, using the LFR benchmark~\cite{lancichinetti2008}; Yang and Leskovec~\cite{yang2015} argue for evaluation against ground-truth communities of real networks; Fortunato~\cite{fortunato2010} surveys the field; Shchur et al.~\cite{shchur2018} stress careful, repeated evaluation and provide the labelled graphs we use. \emph{Difference to prior work:} we (i) separate tuning from evaluation, (ii) restrict significance tests to independent graphs, and (iii) compare two implementations of the same algorithm to expose implementation sensitivity.
+
+\section{Algorithms and implementation}
+\textbf{Library versions (NetworKit 11.3, C++ core, one thread).} \emph{Louvain} = \texttt{PLM}, which runs local moving and aggregation, optionally followed by a refinement pass; each pass costs $O(m)$ and the number of passes is empirically small. \emph{Leiden} = \texttt{ParallelLeiden} with a number of iterations, randomised move order and resolution $\gamma$. \emph{LPA} = \texttt{PLP}, $O(m)$ per sweep, controlled by a maximum number of sweeps and an update threshold.
+
+\textbf{Own baselines (\texttt{src/community.cpp}, C++17, \texttt{-O3}).} \emph{Louvain-own} follows Blondel et al.: nodes are visited in random order and moved to the neighbouring community with the largest gain $k_{i,c}-\gamma\,\Sigma_c k_i/2m$; communities are aggregated into a weighted graph with self-loops and the procedure repeats until no node moves (CSR graph, an array of neighbour-community weights reset after each node, so a pass is $O(m)$). \emph{LPA-own} is asynchronous: random order, each node adopts the label with the largest neighbour weight, \emph{keeps its current label if it is among the maximum} and picks uniformly among the remaining ties; it stops after a sweep without change (cap 200 sweeps). Complexity: one sweep is $O(m)$ with an expected number of sweeps that is small but not bounded by a constant, so we treat $O(m\cdot\text{sweeps})$ as the model. We did not implement Leiden ourselves; this is a limitation.
+
+\textbf{Leiden in one paragraph.} Leiden follows Louvain's loop (local moving, aggregation) but inserts a \emph{refinement} phase between them: communities are split into well-connected sub-communities by a randomised greedy merge restricted to the community, and aggregation is performed on the refined partition while the initial partition of the aggregated graph is the unrefined one. This guarantees connected communities and lets nodes leave poorly attached groups; the price is extra work per level. NetworKit repeats the whole procedure for a user-given number of iterations, which is the dominant cost parameter in our experiments. \textbf{Determinism.} In NetworKit's sequential PLM and in PLP the seed does not change the result on a fixed graph (median NMI range over the 7 seeds is 0), while Leiden and both own implementations are randomised (median NMI range 0.003--0.006); our repetitions therefore capture timing noise for the library Louvain and LPA, and timing plus algorithmic randomness for the others.
+
+\section{Experimental setup}
+\textbf{Instances.} \emph{Real} graphs from Shchur et al.~\cite{shchur2018}: Amazon-Photo (7,650 nodes, 119k edges) and MS-CS (18,333; 82k) for \textbf{training}; Amazon-Computers (13,752; 246k) and MS-Physics (34,493; 248k) as \textbf{held-out}. Labels are product categories and research fields, i.e.\ \emph{proxies} for communities. \emph{LFR} graphs (NetworKit generator; degree exponent $-2$, degrees 15--100, community-size exponent $-1$, sizes 20--400): training = 5 independent graphs ($n=10^4$, $\mu=0.4$); held-out = 15 independent graphs for each $\mu\in\{0.3,0.5\}$ ($n=2\cdot10^4$, seeds fixed); plus descriptive series (size $10^3$--$2\cdot10^5$ at $\mu=0.3$; $\mu=0.1$--$0.7$ at $n=2\cdot10^4$), one graph per setting. SNAP was not reachable from our build environment.
+
+\textbf{Tuning protocol.} Eight configurations per library algorithm (equal effort): Louvain $\gamma\in\{0.5,1,2,4\}\times$ refine on/off; Leiden $\gamma\times$ iterations $\in\{1,3\}$; PLP update threshold $\{$default, 0$\}\times$ max sweeps $\{5,20,50,200\}$; Louvain-own $\gamma$ (4 values); LPA-own has no parameter. Selection criterion: mean NMI over the 7 training instances (median of 3 runs), ties broken by time. Chosen: Louvain $\gamma=2$ with refinement, Leiden $\gamma=1$ with 3 iterations, PLP with 5 sweeps, Louvain-own $\gamma=1$. All reported results use these values on instances not used for tuning (training results are marked as such).
+
+\textbf{Measurement.} Only the algorithm call is timed (graph already in memory); one untimed warm-up and 7 timed repetitions with seeds $1000+r$; median and IQR. Measures: time, modularity $Q$ (at $\gamma=1$, independent of the $\gamma$ used by the algorithm), number of communities $k$, and NMI against labels. Hardware/software: Intel Xeon 2.30\,GHz virtual machine (shared cloud host, frequency scaling not controlled), Linux 6.18, GCC 13.3 (\texttt{-O3}) for our code, Python 3.12.3, NetworKit 11.3, SciPy 1.18.1, scikit-learn 1.9.1. Hardware counters were not available.
+
+\textbf{Statistics.} Paired two-sided Wilcoxon signed-rank tests, one per (setting, algorithm pair, metric) with the \emph{per-graph median over 7 repetitions} as observation. The 15 held-out LFR graphs of one setting are independent draws from the same generator, so they are a valid sample for that generator; graphs of different $n$ or $\mu$ are never pooled. Two held-out real graphs cannot support any test (smallest possible two-sided $p=0.5$), so real-graph results are descriptive. All 48 $p$-values are Holm-corrected. Important: with 15/15 wins the exact $p$ is already $6\cdot10^{-5}$, so significance must be read together with the effect size.
+
+\textbf{Reproducibility.} The repository regenerates every table and figure: \texttt{make all} downloads the four real graphs, generates all LFR graphs with fixed seeds (training 101--105, held-out 201--215 and 301--315, series $7+n$), builds the C++ code with \texttt{g++ -O3}, runs the tests, tuning, evaluation, ablation and statistics, and compiles this paper. Versions are pinned in \texttt{requirements.txt}. A complete re-run in a clean directory (about 12 minutes) reproduced the tuned configurations and all quality numbers exactly; times differed by up to 15\% (e.g.\ Leiden at $\mu=0.3$: 103 instead of 91\,ms) and fitted slopes by up to 0.1 (Louvain-own 1.36 instead of 1.32), so timing conclusions below 15\% are not reliable on this shared machine. Own implementations are timed in a separate process per repetition (graph loading excluded, one untimed warm-up inside the process), which makes their timing noisier (median coefficient of variation 0.18--0.20 versus 0.03--0.05 for the in-process library runs); time comparisons between own and library code of less than $\sim$20\% should therefore not be over-read.
+
+\textbf{Correctness.} Before timing, \texttt{test\_correctness.py} runs 24 checks: modularity of every algorithm equals NetworkX's modularity (our C++ Q to $2\cdot10^{-6}$, library to $10^{-9}$); partitions cover all nodes; Leiden communities are connected; bridged cliques and Zachary's karate club (optimal $Q=0.420$) are solved ($Q\ge0.38$); on a 9-node random graph the exhaustive optimum over all 21,147 partitions is matched within 0.02; and the planted partition of an LFR graph has $Q>0.6$. \emph{Comparison with published numbers:} we did not reproduce published numbers on the same instances; instead we use the agreement of two independent Louvain implementations (below) as the sanity anchor.
+
+\section{Results}
+\begin{table}[t]\centering\small
+\caption{Real graphs, tuned configurations (median [IQR] of 7 runs, time in ms; $Q$ at $\gamma=1$; NMI vs.\ labels). Held-out graphs first; training graphs in Appendix~\ref{app:train}.}\label{tab:real}
+\input{results/full_real_held.tex}
+\end{table}
+
+\begin{table}[t]\centering\small
+\caption{Held-out LFR graphs ($n=20{,}000$, 15 independent graphs per $\mu$): median over graphs of the per-graph medians of seven runs.}
+\label{tab:lfr}
+\begin{tabular}{clrrrr}
+\toprule
+$\mu$ & Algorithm & Time (ms) & $Q$ & $k$ & NMI \\
+\midrule
+0.3 & LabelProp & 24.1 & 0.643 & 100 & 0.902 \\
+    & LabelProp-own & 22.0 & 0.665 & 161 & 1.000 \\
+    & Louvain & 33.4 & 0.665 & 131 & 0.992 \\
+    & Louvain-own & 28.4 & 0.665 & 103 & 0.975 \\
+    & Leiden & 91.9 & 0.665 & 102 & 0.973 \\
+\midrule
+0.5 & LabelProp & 16.4 & 0.000 & 1 & 0.000 \\
+    & LabelProp-own & 39.3 & 0.479 & 188 & 0.985 \\
+    & Louvain & 53.0 & 0.482 & 121 & 0.985 \\
+    & Louvain-own & 42.0 & 0.482 & 81 & 0.947 \\
+    & Leiden & 104.7 & 0.482 & 77 & 0.943 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{fig_scaling_mu.pdf}
+\caption{Left: median time vs.\ number of edges (log--log; one LFR graph per size, $\mu=0.3$; fitted slope in the legend, dashed line $O(m)$). Middle and right: NMI and modularity vs.\ mixing parameter $\mu$ ($n=20{,}000$, one graph per $\mu$).}\label{fig:scal}
+\end{figure}
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{fig_heldout_boxplots.pdf}
+\caption{Distribution over the 15 independent held-out LFR graphs (per-graph medians). Rows: $\mu=0.3$ and $\mu=0.5$; columns: NMI, modularity, time (log scale). LPA = label propagation; ``-own'' = our C++ code.}\label{fig:box}
+\end{figure}
+
+\begin{table}[t]\centering\small
+\caption{Scaling series (LFR, $\mu=0.3$, one graph per size, tuned configurations; time in ms, median of 7).}\label{tab:scal}
+\begin{tabular}{rrlrrrr}\toprule
+$n$ & $m$ & Algorithm & Time (ms) & $Q$ & $k$ & NMI \\
+\midrule
+1000 & 7463 & LabelProp & 0.8 & 0.415 & 6 & 0.645 \\
+ &  & LabelProp-own & 0.7 & 0.604 & 17 & 1.000 \\
+ &  & Louvain & 0.9 & 0.604 & 17 & 1.000 \\
+ &  & Louvain-own & 0.8 & 0.604 & 17 & 1.000 \\
+ &  & Leiden & 3.1 & 0.604 & 17 & 1.000 \\
+\midrule
+10000 & 73456 & LabelProp & 11.8 & 0.598 & 51 & 0.834 \\
+ &  & LabelProp-own & 9.6 & 0.656 & 90 & 0.999 \\
+ &  & Louvain & 13.9 & 0.657 & 83 & 0.997 \\
+ &  & Louvain-own & 10.1 & 0.657 & 66 & 0.982 \\
+ &  & Leiden & 37.6 & 0.657 & 65 & 0.981 \\
+\midrule
+50000 & 365825 & LabelProp & 76.3 & 0.667 & 275 & 0.938 \\
+ &  & LabelProp-own & 78.2 & 0.671 & 400 & 1.000 \\
+ &  & Louvain & 111.4 & 0.672 & 274 & 0.984 \\
+ &  & Louvain-own & 92.5 & 0.672 & 192 & 0.956 \\
+ &  & Leiden & 266.6 & 0.672 & 185 & 0.953 \\
+\midrule
+200000 & 1470049 & LabelProp & 337.4 & 0.674 & 1109 & 0.956 \\
+ &  & LabelProp-own & 533.7 & 0.674 & 1634 & 1.000 \\
+ &  & Louvain & 732.1 & 0.676 & 728 & 0.962 \\
+ &  & Louvain-own & 751.3 & 0.676 & 415 & 0.917 \\
+ &  & Leiden & 1821.6 & 0.676 & 368 & 0.907 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]\centering\small
+\caption{Ablation on held-out instances (medians of 7 runs; LFR row: median over 5 held-out graphs).}\label{tab:abl}
+\input{results/full_ablation.tex}
+\end{table}
+
+\textbf{Own vs.\ library Louvain (validation).} Against the library's default Louvain ($\gamma=1$, no refinement), Louvain-own has nearly identical modularity, NMI and runtime: at $\mu=0.3$, $Q=0.6652$ vs.\ $0.6652$, NMI $0.9748$ vs.\ $0.9743$, and 28.4 vs.\ 28.1\,ms; at $\mu=0.5$, $Q=0.4823$ vs.\ $0.4820$, NMI $0.9472$ vs.\ $0.9472$, and 42.0 vs.\ 42.2\,ms. None of the six comparisons is significant after Holm correction (all adjusted $p\ge0.666$).
+
+\textbf{Quality.} On LFR with $\mu=0.3$ all optimisers except the library LPA reach $Q\approx0.665$ (Table~\ref{tab:lfr}); the library LPA reaches 0.643 and NMI 0.90. At $\mu=0.5$ the library LPA returns one community ($Q=0$, NMI 0), whereas Leiden, Louvain and LPA-own give $Q=0.482,0.482,0.479$ and NMI $0.94,0.99,0.98$. The differences between Leiden and Louvain in modularity are statistically significant but very small: Leiden wins 15/15 graphs at $\mu=0.3$ and 14/15 at $\mu=0.5$ (+0.0002 and +0.0001, respectively; Holm-adjusted $p=0.003$ at both settings). Louvain's higher NMI (+0.018 and +0.043; 15/15 graphs at both settings) is confounded with its tuned $\gamma=2$. On the two held-out real graphs Leiden has the highest modularity and NMI of all five variants (Table~\ref{tab:real}); the margin to the next variant in NMI is 0.006--0.037, which two graphs cannot confirm.
+
+\textbf{Time and scaling.} At $\mu=0.3$ Leiden (91.9\,ms) is 2.8$\times$ slower than the tuned Louvain (33.4\,ms) and 4.2$\times$ slower than LPA-own (22.0\,ms); the library LPA is 24.1\,ms. Fitted log--log slopes over $m=7\cdot10^3$--$1.5\cdot10^6$ are 1.12 (PLP), 1.19 (Leiden), 1.27 (PLM), 1.30 (Louvain-own) and 1.31 (LPA-own) (Fig.~\ref{fig:scal}); with eight sizes and single graphs these slopes are descriptive. On the largest graph (1.47M edges) times are Leiden 1.82\,s, PLM 0.73\,s, Louvain-own 0.75\,s, PLP 0.34\,s, LPA-own 0.53\,s.
+
+\textbf{Variability across graphs.} Fig.~\ref{fig:box} shows that the ranking at $\mu=0.3$ is stable across the 15 graphs: NMI ranges are 0.999--1.000 (LPA-own), 0.990--0.994 (Louvain, $\gamma=2$), 0.971--0.978 (Leiden), 0.971--0.979 (Louvain-own) and 0.855--0.938 (library PLP). At $\mu=0.5$ they are 0.980--0.988 (LPA-own), 0.980--0.989 (Louvain), 0.933--0.949 (Leiden) and 0.935--0.955 (Louvain-own); the library PLP is 0 on every graph. Modularity ranges of Leiden, Louvain and Louvain-own overlap almost completely (0.6645--0.6665 at $\mu=0.3$), which is why the statistically significant $Q$ differences of Appendix~\ref{app:w} are practically irrelevant. Table~\ref{tab:scal} gives times and quality for four sizes of the scaling series; the NMI of the modularity optimisers decreases slowly with size (Leiden 1.000 at $n=10^3$, 0.907 at $n=2\cdot10^5$) because the number of planted communities grows and the resolution limit bites harder, while LPA-own stays at 0.9997.
+
+\textbf{Ablation.} One Leiden iteration is 2--2.5$\times$ faster than three but loses modularity (0.633 vs.\ 0.640 on Amazon-Computers, 0.648 vs.\ 0.688 on MS-Physics) and NMI; five iterations add less than 0.004 $Q$ at 1.6--1.7$\times$ the time. Disabling randomisation changes $Q$ by $\le0.003$ and NMI in both directions, so we see no systematic effect. The PLM refinement pass changes runtime inconsistently: it adds 48\% on Amazon-Computers and 9\% on LFR, but reduces it by 9\% on MS-Physics; it raises $Q$ by 0.002, 0.023 and 0.0001, respectively (Table~\ref{tab:abl}).
+
+\textbf{LPA ablation.} Table~\ref{tab:lpa} removes one component of our LPA, the keep-current-label rule. At $\mu=0.5$, removing the keep rule changes the pooled median by about 0.003 in $Q$ and 0.011 in NMI; at $\mu=0.3$, both differences are negligible (below 0.001). On the real graphs, the keep rule produces more communities (Amazon-Computers: 443 vs.\ 359; MS-Physics: 1601 vs.\ 518), indicating greater fragmentation in these cases; it does not resolve the label-island problem.
+
+\begin{table}[t]\centering\small
+\caption{Ablation of LPA-own. LFR entries are pooled medians over three seeds on each of 15 ($\mu=0.5$) or 5 ($\mu=0.3$) held-out graphs; real-graph entries are medians of three seeds on one graph.}\label{tab:lpa}
+\input{results/full_ablation_lpa.tex}
+\end{table}
+
+\textbf{Tuning transfer.} The training score preferred $\gamma=2$ for Louvain. On held-out LFR this raised NMI from 0.974 to 0.992 ($\mu=0.3$) and from 0.947 to 0.985 ($\mu=0.5$), but on the held-out real graphs it \emph{lowered} NMI from 0.550 to 0.521 (Amazon-Computers) and from 0.443 to 0.402 (MS-Physics). Reducing PLP to 5 sweeps improved the training score but lowered NMI on MS-Physics from 0.453 to 0.372.
+
+\section{Analysis}
+\textbf{Case 1: LPA collapse is implementation-specific.} At $\mu=0.5$ NetworKit's PLP yields a single community on all 15 held-out graphs, while LPA-own yields a median of 190 communities with NMI 0.985. Both are called ``label propagation''. We tested the most obvious explanation, our rule that a node keeps its label when it is among the maxima: removing it (pure random tie-breaking) does \emph{not} produce a collapse either (Table~\ref{tab:lpa}; NMI 0.994 at $\mu=0.5$), so that rule is not the cause. We have not isolated the cause. Possible remaining differences include NetworKit's parallel-oriented update scheme, its active-node set, and its stopping rule; we did not test these factors separately. We therefore \emph{cannot} claim that LPA fails on noisy graphs, only that this implementation does, and the cause may be an implementation detail rather than the algorithm.\\
+
+\textbf{Case 2: modularity vs.\ ground truth on LFR.} LPA-own has the highest NMI at $\mu=0.3$ (0.9998) with 161 communities versus 103 (Louvain-own) and 102 (Leiden). LFR contains many small communities, and modularity maximisers merge some of them (resolution limit~\cite{fortunato2007}); a higher $\gamma$ (Louvain with $\gamma=2$: $k=131$, NMI 0.992) partially removes this effect. Modularity differences of $<0.001$ hide NMI differences of 0.03.\\
+
+\textbf{Case 3: fragmentation on MS-CS/MS-Physics.} LPA-own returns 1,548 communities on MS-Physics ($Q=0.337$) and 1,749 on MS-CS, versus 25 and 34 for Leiden. On these sparse, heavy-tailed co-authorship graphs, asynchronous LPA stops in many local label islands. The library PLP reaches $Q=0.507$ on MS-Physics with 665 communities, still far below Leiden (0.688).\\
+
+\textbf{Case 4: label quality.} On Amazon-Computers and MS-Physics every method has NMI $\le0.56$, so product categories and research fields only loosely follow the link structure; NMI differences of a few hundredths on these graphs are below the resolution of the labels.\\
+
+\textbf{Theory vs.\ practice.} LPA's $O(m)$ sweeps match a slope near 1 for the library version; the other methods exceed linear growth (1.2--1.3), consistent with extra passes on larger graphs and cache effects. We did not measure cache misses, so this is a hypothesis. In practice Leiden's cost is set by its iteration count (Table~\ref{tab:abl}), not by its asymptotic bound.
+
+\textbf{What each measure does and does not tell us.} Modularity rewards partitions that are good in the null-model sense, so near-identical $Q$ at $\mu=0.3$ (0.664--0.665 for all but the library PLP) is compatible with NMI between 0.97 and 1.00. NMI against planted communities favours methods that find many small communities on LFR, but NMI against real labels favoured Leiden, which finds few large ones. No single measure ranks the algorithms consistently, which is itself the main reason we report both.
+
+\textbf{Practical reading of the results (for these instance families only).} If the goal is high modularity at the lowest cost, Louvain (library or ours) is sufficient; if connectivity guarantees or the best NMI on the real graphs matter, Leiden is the safer choice at 2--4$\times$ the time and one can lower its cost by reducing iterations at a visible loss of quality (Table~\ref{tab:abl}); LPA is only a safe choice if the implementation has been checked on noisy planted-partition graphs.
+
+\section{Conclusion and limitations}\label{sec:concl}
+\textbf{Answer.} Leiden and Louvain give clearly better modularity than the NetworKit LPA (+0.02 at $\mu=0.3$, and +0.48 at $\mu=0.5$) and, on the two held-out real graphs, higher NMI than all LPA variants. Against our own LPA the picture is different: on LFR graphs the modularity gap is at most 0.004 and the LPA has equal or better NMI, at lower or similar time. Leiden costs 2.8--4.2$\times$ the time of the other methods for a modularity gain below 0.001 on LFR and 0.003--0.024 on real graphs. Which algorithm is ``better'' therefore depends on the implementation, on the quality measure, and on the instance family.\\
+
+\textbf{Limitations.} (i) SNAP graphs were not accessible; the real graphs are co-purchase and co-authorship networks with proxy labels, and only two are held-out, so real-graph findings are descriptive. (ii) Leiden is a library implementation only; our own baselines are Louvain and LPA. (iii) We did not reproduce published numbers on identical instances. (iv) Tuning optimised NMI on a mixed training set; the chosen $\gamma$ differs between algorithms (Louvain 2, Leiden 1), which confounds the Leiden/Louvain NMI comparison. (v) One thread on a shared virtual machine, no hardware counters; times are medians with IQR but absolute values are machine-specific. (vi) Scaling slopes use one graph per size. (vii) Significance claims hold for the LFR generator with the stated parameters, not for networks in general. (viii) The cause of the PLP/LPA-own difference is not isolated; one candidate (the keep-label rule) was excluded.
+
+\section*{Author contributions}
+Mohamed Ekramy Abd El-Aty coordinated the project and contributed to project design and experimental methodology. Anas Ashraf El-Kholy implemented the algorithms and baseline methods. Shaza Youssef Salama prepared the datasets and analysed the results. Khadija Osama El-Shaarawy conducted the statistical evaluation and comparative experiments. Hana Mohamed El-Aragawy prepared the figures and tables and contributed to the literature research and documentation. All authors contributed to the project and take responsibility for the final manuscript.
+
+\section*{AI usage}
+Generative AI tools were used to assist with coding, debugging, and language editing during the project. All reported experimental results were generated by the project's scripts. The authors are responsible for checking the implementation, results, analysis, and final manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{blondel2008} V.~D. Blondel, J.-L. Guillaume, R.~Lambiotte, E.~Lefebvre. Fast unfolding of communities in large networks. \emph{J. Stat. Mech.}, P10008, 2008.
+\bibitem{traag2019} V.~A. Traag, L.~Waltman, N.~J. van Eck. From Louvain to Leiden: guaranteeing well-connected communities. \emph{Scientific Reports} 9:5233, 2019.
+\bibitem{raghavan2007} U.~N. Raghavan, R.~Albert, S.~Kumara. Near linear time algorithm to detect community structures in large-scale networks. \emph{Phys. Rev. E} 76:036106, 2007.
+\bibitem{newman2004} M.~E.~J. Newman, M.~Girvan. Finding and evaluating community structure in networks. \emph{Phys. Rev. E} 69:026113, 2004.
+\bibitem{fortunato2007} S.~Fortunato, M.~Barth\'elemy. Resolution limit in community detection. \emph{PNAS} 104(1):36--41, 2007.
+\bibitem{good2010} B.~H. Good, Y.-A. de Montjoye, A.~Clauset. Performance of modularity maximization in practical contexts. \emph{Phys. Rev. E} 81:046106, 2010.
+\bibitem{danon2005} L.~Danon, A.~D\'iaz-Guilera, J.~Duch, J.~Arenas. Comparing community structure identification. \emph{J. Stat. Mech.}, P09008, 2005.
+\bibitem{lancichinetti2008} A.~Lancichinetti, A.~Fortunato, F.~Radicchi. Benchmark graphs for testing community detection algorithms. \emph{Phys. Rev. E} 78:046110, 2008.
+\bibitem{lancichinetti2009} A.~Lancichinetti, S.~Fortunato. Community detection algorithms: a comparative analysis. \emph{Phys. Rev. E} 80:056117, 2009.
+\bibitem{fortunato2010} S.~Fortunato. Community detection in graphs. \emph{Physics Reports} 486(3--5):75--174, 2010.
+\bibitem{yang2015} J.~Yang, J.~Leskovec. Defining and evaluating network communities based on ground-truth. \emph{Knowledge and Information Systems} 42:181--213, 2015.
+\bibitem{staudt2016} C.~L. Staudt, H.~Meyerhenke. Engineering parallel algorithms for community detection in massive networks. \emph{IEEE TPDS} 27(1):171--184, 2016.
+\bibitem{shchur2018} O.~Shchur, M.~Mumme, A.~Bojchevski, S.~G\"unnemann. Pitfalls of graph neural network evaluation. \emph{Relational Representation Learning Workshop, NeurIPS}, 2018.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Training-set results}\label{app:train}
+\begin{table}[h]\centering\small\caption{Real training graphs (used for tuning).}
+\input{results/full_real_train.tex}
+\end{table}
+
+\clearpage
+\section{All Wilcoxon tests (held-out LFR, 15 independent graphs per \texorpdfstring{$\mu$}{mu})}\label{app:w}
+\begin{table}[!htbp]
+\centering
+\tiny
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{0.75}
+\caption{Median paired difference A$-$B, number of graphs where A is larger, raw and Holm-corrected $p$ (48 tests). For time, ``larger'' means slower; times in seconds.}
+\input{results/full_wilcoxon.tex}
+\end{table}
+
+\end{document}

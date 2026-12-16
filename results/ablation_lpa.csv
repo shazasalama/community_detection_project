@@ -1,0 +1,9 @@
+set,algo,Q,k,NMI
+LFR mu=0.5 (15 graphs),LabelProp-own,0.478011,189.0,0.9833373234257283
+LFR mu=0.5 (15 graphs),LabelProp-nokeep,0.481203,152.0,0.9944393026781192
+LFR mu=0.3 (5 graphs),LabelProp-own,0.664439,158.0,0.9997557570275517
+LFR mu=0.3 (5 graphs),LabelProp-nokeep,0.664713,158.0,0.9999111982757031
+Amazon-Computers,LabelProp-own,0.476083,443.0,0.5093913265282468
+Amazon-Computers,LabelProp-nokeep,0.39268,359.0,0.502733941035094
+MS-Physics,LabelProp-own,0.337436,1601.0,0.3768222409520552
+MS-Physics,LabelProp-nokeep,0.279856,518.0,0.3779954892646209

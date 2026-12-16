@@ -1,0 +1,19 @@
+sc,algo,default,tuned
+LFR-heldout mu=0.3,LabelProp,0.9015,0.9015
+LFR-heldout mu=0.3,Leiden,,0.9737
+LFR-heldout mu=0.3,Louvain,0.9743,0.9918
+LFR-heldout mu=0.5,LabelProp,0.0,0.0
+LFR-heldout mu=0.5,Leiden,,0.9426
+LFR-heldout mu=0.5,Louvain,0.9472,0.9852
+real_amazon_computers,LabelProp,0.518,0.5255
+real_amazon_computers,Leiden,,0.5309
+real_amazon_computers,Louvain,0.5498,0.521
+real_amazon_photo,LabelProp,0.5002,0.5047
+real_amazon_photo,Leiden,,0.6649
+real_amazon_photo,Louvain,0.658,0.6182
+real_ms_cs,LabelProp,0.4505,0.454
+real_ms_cs,Leiden,,0.6276
+real_ms_cs,Louvain,0.5776,0.5577
+real_ms_physics,LabelProp,0.4529,0.3719
+real_ms_physics,Leiden,,0.4876
+real_ms_physics,Louvain,0.4429,0.4022

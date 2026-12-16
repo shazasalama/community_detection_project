@@ -1,0 +1,204 @@
+inst,algo,cfg,NMI,time
+real_amazon_photo,Louvain,"{""gamma"": 0.5, ""refine"": false}",0.6369237193307569,0.014244798999996533
+real_amazon_photo,Louvain,"{""gamma"": 0.5, ""refine"": true}",0.6378043089078959,0.018364136000002418
+real_amazon_photo,Louvain,"{""gamma"": 1.0, ""refine"": false}",0.657976748165839,0.015437519000002453
+real_amazon_photo,Louvain,"{""gamma"": 1.0, ""refine"": true}",0.6587011451949886,0.02377169600001139
+real_amazon_photo,Louvain,"{""gamma"": 2.0, ""refine"": false}",0.620391693080987,0.01796810499999424
+real_amazon_photo,Louvain,"{""gamma"": 2.0, ""refine"": true}",0.618238119404491,0.02366531500000235
+real_amazon_photo,Louvain,"{""gamma"": 4.0, ""refine"": false}",0.5635505776928095,0.0169754289999986
+real_amazon_photo,Louvain,"{""gamma"": 4.0, ""refine"": true}",0.5608307967912927,0.027643428000004633
+real_amazon_photo,Leiden,"{""gamma"": 0.5, ""iterations"": 1}",0.648687204732586,0.014150585999999521
+real_amazon_photo,Leiden,"{""gamma"": 0.5, ""iterations"": 3}",0.6662568461838667,0.03277198400000714
+real_amazon_photo,Leiden,"{""gamma"": 1.0, ""iterations"": 1}",0.6628025693717617,0.014028678000002515
+real_amazon_photo,Leiden,"{""gamma"": 1.0, ""iterations"": 3}",0.6673546523849431,0.03207344900000919
+real_amazon_photo,Leiden,"{""gamma"": 2.0, ""iterations"": 1}",0.6141498458982118,0.015187882000006425
+real_amazon_photo,Leiden,"{""gamma"": 2.0, ""iterations"": 3}",0.6168164079463876,0.03324377500000253
+real_amazon_photo,Leiden,"{""gamma"": 4.0, ""iterations"": 1}",0.5573726166109433,0.014911060000002863
+real_amazon_photo,Leiden,"{""gamma"": 4.0, ""iterations"": 3}",0.5621271176299223,0.03497927899999809
+real_amazon_photo,LabelProp,"{""thr"": ""default"", ""maxit"": 5}",0.5046807137863514,0.011437888000003227
+real_amazon_photo,LabelProp,"{""thr"": ""default"", ""maxit"": 20}",0.5002292547911372,0.01462871600000426
+real_amazon_photo,LabelProp,"{""thr"": ""default"", ""maxit"": 50}",0.5002292547911372,0.014599502999999459
+real_amazon_photo,LabelProp,"{""thr"": ""default"", ""maxit"": 200}",0.5002292547911372,0.014674397999996813
+real_amazon_photo,LabelProp,"{""thr"": 0, ""maxit"": 5}",0.5046807137863514,0.011631168999997499
+real_amazon_photo,LabelProp,"{""thr"": 0, ""maxit"": 20}",0.5002292547911372,0.014504089999988423
+real_amazon_photo,LabelProp,"{""thr"": 0, ""maxit"": 50}",0.5002292547911372,0.014478319999994937
+real_amazon_photo,LabelProp,"{""thr"": 0, ""maxit"": 200}",0.5002292547911372,0.014698502000001668
+real_amazon_photo,Louvain-own,"{""gamma"": 0.5}",0.6135404941885856,0.014864
+real_amazon_photo,Louvain-own,"{""gamma"": 1.0}",0.6638858424171185,0.012486
+real_amazon_photo,Louvain-own,"{""gamma"": 2.0}",0.5975869550998868,0.016925
+real_amazon_photo,Louvain-own,"{""gamma"": 4.0}",0.5623599206641091,0.019419
+real_amazon_photo,LabelProp-own,{},0.5191314483804055,0.013434
+real_ms_cs,Louvain,"{""gamma"": 0.5, ""refine"": false}",0.6100445855408655,0.05395660199999952
+real_ms_cs,Louvain,"{""gamma"": 0.5, ""refine"": true}",0.6415532557853754,0.061243202
+real_ms_cs,Louvain,"{""gamma"": 1.0, ""refine"": false}",0.5776343602710494,0.049581157999995185
+real_ms_cs,Louvain,"{""gamma"": 1.0, ""refine"": true}",0.6002496506958369,0.056440231999999924
+real_ms_cs,Louvain,"{""gamma"": 2.0, ""refine"": false}",0.5396156337184321,0.04925346400000308
+real_ms_cs,Louvain,"{""gamma"": 2.0, ""refine"": true}",0.5576955490002553,0.05861643000000072
+real_ms_cs,Louvain,"{""gamma"": 4.0, ""refine"": false}",0.4871552393849862,0.0369757800000059
+real_ms_cs,Louvain,"{""gamma"": 4.0, ""refine"": true}",0.49334776792746177,0.04654109199999823
+real_ms_cs,Leiden,"{""gamma"": 0.5, ""iterations"": 1}",0.5792742494348017,0.021142730000008214
+real_ms_cs,Leiden,"{""gamma"": 0.5, ""iterations"": 3}",0.6546650002102705,0.0490830490000036
+real_ms_cs,Leiden,"{""gamma"": 1.0, ""iterations"": 1}",0.5593073442018658,0.026752977999990435
+real_ms_cs,Leiden,"{""gamma"": 1.0, ""iterations"": 3}",0.6274562222254201,0.06132211000000609
+real_ms_cs,Leiden,"{""gamma"": 2.0, ""iterations"": 1}",0.5122661088684967,0.02383407000000659
+real_ms_cs,Leiden,"{""gamma"": 2.0, ""iterations"": 3}",0.5708007625069992,0.0502003980000012
+real_ms_cs,Leiden,"{""gamma"": 4.0, ""iterations"": 1}",0.47702950491310436,0.019519806000005246
+real_ms_cs,Leiden,"{""gamma"": 4.0, ""iterations"": 3}",0.5071463270426628,0.0506278769999966
+real_ms_cs,LabelProp,"{""thr"": ""default"", ""maxit"": 5}",0.4539916717005723,0.013653296000001092
+real_ms_cs,LabelProp,"{""thr"": ""default"", ""maxit"": 20}",0.45049263761965064,0.017044815000005542
+real_ms_cs,LabelProp,"{""thr"": ""default"", ""maxit"": 50}",0.4504837667529024,0.01649424700001134
+real_ms_cs,LabelProp,"{""thr"": ""default"", ""maxit"": 200}",0.4504837667529024,0.01641094299999679
+real_ms_cs,LabelProp,"{""thr"": 0, ""maxit"": 5}",0.4539916717005723,0.013640194000004158
+real_ms_cs,LabelProp,"{""thr"": 0, ""maxit"": 20}",0.45049263761965064,0.016346218999998996
+real_ms_cs,LabelProp,"{""thr"": 0, ""maxit"": 50}",0.4504837667529024,0.016822038000015027
+real_ms_cs,LabelProp,"{""thr"": 0, ""maxit"": 200}",0.4504837667529024,0.01667450299999018
+real_ms_cs,Louvain-own,"{""gamma"": 0.5}",0.6170748800399053,0.057024
+real_ms_cs,Louvain-own,"{""gamma"": 1.0}",0.5592988064332507,0.04676
+real_ms_cs,Louvain-own,"{""gamma"": 2.0}",0.5302877208218072,0.052319
+real_ms_cs,Louvain-own,"{""gamma"": 4.0}",0.485642441075007,0.037195
+real_ms_cs,LabelProp-own,{},0.4644396068945193,0.072274
+lfrtrain_mu04_s101,Louvain,"{""gamma"": 0.5, ""refine"": false}",0.8202735985842468,0.015443592999986322
+lfrtrain_mu04_s101,Louvain,"{""gamma"": 0.5, ""refine"": true}",0.8206321121608474,0.0209286079999913
+lfrtrain_mu04_s101,Louvain,"{""gamma"": 1.0, ""refine"": false}",0.9754779502454503,0.017948575999980676
+lfrtrain_mu04_s101,Louvain,"{""gamma"": 1.0, ""refine"": true}",0.9754779502454503,0.019406205999985104
+lfrtrain_mu04_s101,Louvain,"{""gamma"": 2.0, ""refine"": false}",0.9923203364756124,0.012348214000013513
+lfrtrain_mu04_s101,Louvain,"{""gamma"": 2.0, ""refine"": true}",0.9923203364756124,0.013847405999996454
+lfrtrain_mu04_s101,Louvain,"{""gamma"": 4.0, ""refine"": false}",0.9983740026888792,0.015019136999995908
+lfrtrain_mu04_s101,Louvain,"{""gamma"": 4.0, ""refine"": true}",0.9983740026888792,0.017234883000014634
+lfrtrain_mu04_s101,Leiden,"{""gamma"": 0.5, ""iterations"": 1}",0.7000387407831001,0.017523362999980918
+lfrtrain_mu04_s101,Leiden,"{""gamma"": 0.5, ""iterations"": 3}",0.7941068792053944,0.04125109199998178
+lfrtrain_mu04_s101,Leiden,"{""gamma"": 1.0, ""iterations"": 1}",0.8743796802355971,0.017167003000025716
+lfrtrain_mu04_s101,Leiden,"{""gamma"": 1.0, ""iterations"": 3}",0.974120135281477,0.04211043699999095
+lfrtrain_mu04_s101,Leiden,"{""gamma"": 2.0, ""iterations"": 1}",0.8970314164391492,0.016631899000003614
+lfrtrain_mu04_s101,Leiden,"{""gamma"": 2.0, ""iterations"": 3}",0.9950491110276855,0.042963358999998036
+lfrtrain_mu04_s101,Leiden,"{""gamma"": 4.0, ""iterations"": 1}",0.8991499242216805,0.017113464000004797
+lfrtrain_mu04_s101,Leiden,"{""gamma"": 4.0, ""iterations"": 3}",0.9983654871828723,0.042467999999985295
+lfrtrain_mu04_s101,LabelProp,"{""thr"": ""default"", ""maxit"": 5}",0.014135839188449644,0.007372911999993903
+lfrtrain_mu04_s101,LabelProp,"{""thr"": ""default"", ""maxit"": 20}",0.014135839188449644,0.007420882000019446
+lfrtrain_mu04_s101,LabelProp,"{""thr"": ""default"", ""maxit"": 50}",0.014135839188449644,0.007419833000000153
+lfrtrain_mu04_s101,LabelProp,"{""thr"": ""default"", ""maxit"": 200}",0.014135839188449644,0.0076149729999883675
+lfrtrain_mu04_s101,LabelProp,"{""thr"": 0, ""maxit"": 5}",0.014135839188449644,0.007542465999989645
+lfrtrain_mu04_s101,LabelProp,"{""thr"": 0, ""maxit"": 20}",0.014135839188449644,0.007345768999982738
+lfrtrain_mu04_s101,LabelProp,"{""thr"": 0, ""maxit"": 50}",0.014135839188449644,0.0076284129999919514
+lfrtrain_mu04_s101,LabelProp,"{""thr"": 0, ""maxit"": 200}",0.014135839188449644,0.007376328999981752
+lfrtrain_mu04_s101,Louvain-own,"{""gamma"": 0.5}",0.825672577472532,0.011443
+lfrtrain_mu04_s101,Louvain-own,"{""gamma"": 1.0}",0.9785257481030918,0.011453
+lfrtrain_mu04_s101,Louvain-own,"{""gamma"": 2.0}",0.99522024114359,0.012215
+lfrtrain_mu04_s101,Louvain-own,"{""gamma"": 4.0}",0.9982105877782504,0.011963
+lfrtrain_mu04_s101,LabelProp-own,{},0.9969140987908393,0.012038
+lfrtrain_mu04_s102,Louvain,"{""gamma"": 0.5, ""refine"": false}",0.831976243414868,0.013567951999988281
+lfrtrain_mu04_s102,Louvain,"{""gamma"": 0.5, ""refine"": true}",0.8318764679658512,0.016139336000009052
+lfrtrain_mu04_s102,Louvain,"{""gamma"": 1.0, ""refine"": false}",0.9778098012495544,0.013454062999983307
+lfrtrain_mu04_s102,Louvain,"{""gamma"": 1.0, ""refine"": true}",0.977982762101363,0.016535508999993453
+lfrtrain_mu04_s102,Louvain,"{""gamma"": 2.0, ""refine"": false}",0.9963281138955098,0.013633636999998089
+lfrtrain_mu04_s102,Louvain,"{""gamma"": 2.0, ""refine"": true}",0.9966094698144985,0.016484446999982083
+lfrtrain_mu04_s102,Louvain,"{""gamma"": 4.0, ""refine"": false}",0.9997196958818346,0.013494842999989487
+lfrtrain_mu04_s102,Louvain,"{""gamma"": 4.0, ""refine"": true}",1.0,0.016084194999990586
+lfrtrain_mu04_s102,Leiden,"{""gamma"": 0.5, ""iterations"": 1}",0.6599848283707301,0.01713560799998959
+lfrtrain_mu04_s102,Leiden,"{""gamma"": 0.5, ""iterations"": 3}",0.7596838853098763,0.04107572199998799
+lfrtrain_mu04_s102,Leiden,"{""gamma"": 1.0, ""iterations"": 1}",0.8720790096251874,0.016755815999999868
+lfrtrain_mu04_s102,Leiden,"{""gamma"": 1.0, ""iterations"": 3}",0.9811156650663465,0.041599278000006734
+lfrtrain_mu04_s102,Leiden,"{""gamma"": 2.0, ""iterations"": 1}",0.8934336565003533,0.01512063699999544
+lfrtrain_mu04_s102,Leiden,"{""gamma"": 2.0, ""iterations"": 3}",0.9963170834041398,0.03925071899999466
+lfrtrain_mu04_s102,Leiden,"{""gamma"": 4.0, ""iterations"": 1}",0.8958262211102556,0.014974214000005759
+lfrtrain_mu04_s102,Leiden,"{""gamma"": 4.0, ""iterations"": 3}",0.9995649743617377,0.03822873999999388
+lfrtrain_mu04_s102,LabelProp,"{""thr"": ""default"", ""maxit"": 5}",0.25240631937765506,0.011017742999996472
+lfrtrain_mu04_s102,LabelProp,"{""thr"": ""default"", ""maxit"": 20}",0.037487205101629194,0.012609486000002335
+lfrtrain_mu04_s102,LabelProp,"{""thr"": ""default"", ""maxit"": 50}",0.037487205101629194,0.012390465999999378
+lfrtrain_mu04_s102,LabelProp,"{""thr"": ""default"", ""maxit"": 200}",0.037487205101629194,0.01232159099998853
+lfrtrain_mu04_s102,LabelProp,"{""thr"": 0, ""maxit"": 5}",0.25240631937765506,0.010640508999983922
+lfrtrain_mu04_s102,LabelProp,"{""thr"": 0, ""maxit"": 20}",0.037487205101629194,0.012174330000021882
+lfrtrain_mu04_s102,LabelProp,"{""thr"": 0, ""maxit"": 50}",0.037487205101629194,0.012528113000001895
+lfrtrain_mu04_s102,LabelProp,"{""thr"": 0, ""maxit"": 200}",0.037487205101629194,0.012355081999999129
+lfrtrain_mu04_s102,Louvain-own,"{""gamma"": 0.5}",0.828572289803207,0.009888
+lfrtrain_mu04_s102,Louvain-own,"{""gamma"": 1.0}",0.9792746671432405,0.01002
+lfrtrain_mu04_s102,Louvain-own,"{""gamma"": 2.0}",0.9963156629084288,0.011377
+lfrtrain_mu04_s102,Louvain-own,"{""gamma"": 4.0}",1.0,0.009777
+lfrtrain_mu04_s102,LabelProp-own,{},0.9898800023087148,0.0135
+lfrtrain_mu04_s103,Louvain,"{""gamma"": 0.5, ""refine"": false}",0.806577423287671,0.015214272999998002
+lfrtrain_mu04_s103,Louvain,"{""gamma"": 0.5, ""refine"": true}",0.8087548814511535,0.017734450999995488
+lfrtrain_mu04_s103,Louvain,"{""gamma"": 1.0, ""refine"": false}",0.9666006549998741,0.014570235999997294
+lfrtrain_mu04_s103,Louvain,"{""gamma"": 1.0, ""refine"": true}",0.9666006549998741,0.017642576000014287
+lfrtrain_mu04_s103,Louvain,"{""gamma"": 2.0, ""refine"": false}",0.9946871406817588,0.015230244999997922
+lfrtrain_mu04_s103,Louvain,"{""gamma"": 2.0, ""refine"": true}",0.9946871406817588,0.016969965000015463
+lfrtrain_mu04_s103,Louvain,"{""gamma"": 4.0, ""refine"": false}",0.9997018840284867,0.015029994000002489
+lfrtrain_mu04_s103,Louvain,"{""gamma"": 4.0, ""refine"": true}",0.9997018840284867,0.016378703000015093
+lfrtrain_mu04_s103,Leiden,"{""gamma"": 0.5, ""iterations"": 1}",0.6678715034002568,0.01688033400000677
+lfrtrain_mu04_s103,Leiden,"{""gamma"": 0.5, ""iterations"": 3}",0.7701654576810685,0.04161437199999796
+lfrtrain_mu04_s103,Leiden,"{""gamma"": 1.0, ""iterations"": 1}",0.8702099582253812,0.017621930000018438
+lfrtrain_mu04_s103,Leiden,"{""gamma"": 1.0, ""iterations"": 3}",0.9798738945719342,0.041760995000004186
+lfrtrain_mu04_s103,Leiden,"{""gamma"": 2.0, ""iterations"": 1}",0.8907977745300465,0.016694467000007762
+lfrtrain_mu04_s103,Leiden,"{""gamma"": 2.0, ""iterations"": 3}",0.996000012464367,0.041612117999989096
+lfrtrain_mu04_s103,Leiden,"{""gamma"": 4.0, ""iterations"": 1}",0.8940619798426184,0.016940108999989434
+lfrtrain_mu04_s103,Leiden,"{""gamma"": 4.0, ""iterations"": 3}",0.9994433409734543,0.04253404000002092
+lfrtrain_mu04_s103,LabelProp,"{""thr"": ""default"", ""maxit"": 5}",0.7551448625845383,0.015239003000004914
+lfrtrain_mu04_s103,LabelProp,"{""thr"": ""default"", ""maxit"": 20}",0.7588863274665563,0.015541444000007232
+lfrtrain_mu04_s103,LabelProp,"{""thr"": ""default"", ""maxit"": 50}",0.7588863274665563,0.01582156999998574
+lfrtrain_mu04_s103,LabelProp,"{""thr"": ""default"", ""maxit"": 200}",0.7588863274665563,0.01663952699999527
+lfrtrain_mu04_s103,LabelProp,"{""thr"": 0, ""maxit"": 5}",0.7551448625845383,0.015567918000016334
+lfrtrain_mu04_s103,LabelProp,"{""thr"": 0, ""maxit"": 20}",0.7588863274665563,0.015991193000019166
+lfrtrain_mu04_s103,LabelProp,"{""thr"": 0, ""maxit"": 50}",0.7588863274665563,0.016178187999997817
+lfrtrain_mu04_s103,LabelProp,"{""thr"": 0, ""maxit"": 200}",0.7588863274665563,0.01601874499999667
+lfrtrain_mu04_s103,Louvain-own,"{""gamma"": 0.5}",0.8308608660437286,0.011844
+lfrtrain_mu04_s103,Louvain-own,"{""gamma"": 1.0}",0.9781243883771495,0.01194
+lfrtrain_mu04_s103,Louvain-own,"{""gamma"": 2.0}",0.9949502442322304,0.010345
+lfrtrain_mu04_s103,Louvain-own,"{""gamma"": 4.0}",0.9993675195559925,0.011707
+lfrtrain_mu04_s103,LabelProp-own,{},0.991682230898458,0.010786
+lfrtrain_mu04_s104,Louvain,"{""gamma"": 0.5, ""refine"": false}",0.8210372311492353,0.017678727999992816
+lfrtrain_mu04_s104,Louvain,"{""gamma"": 0.5, ""refine"": true}",0.8210504674877152,0.019250204000002213
+lfrtrain_mu04_s104,Louvain,"{""gamma"": 1.0, ""refine"": false}",0.9740109328380154,0.016831383999999616
+lfrtrain_mu04_s104,Louvain,"{""gamma"": 1.0, ""refine"": true}",0.9744825195233544,0.01964834500000734
+lfrtrain_mu04_s104,Louvain,"{""gamma"": 2.0, ""refine"": false}",0.9949219973748333,0.01666666900001701
+lfrtrain_mu04_s104,Louvain,"{""gamma"": 2.0, ""refine"": true}",0.9953838343364522,0.0197285839999779
+lfrtrain_mu04_s104,Louvain,"{""gamma"": 4.0, ""refine"": false}",0.9996489791305879,0.019510194000019965
+lfrtrain_mu04_s104,Louvain,"{""gamma"": 4.0, ""refine"": true}",0.9996489791305879,0.02042693999999301
+lfrtrain_mu04_s104,Leiden,"{""gamma"": 0.5, ""iterations"": 1}",0.6806985771845142,0.015579803999997921
+lfrtrain_mu04_s104,Leiden,"{""gamma"": 0.5, ""iterations"": 3}",0.7600155436380583,0.03790799500001185
+lfrtrain_mu04_s104,Leiden,"{""gamma"": 1.0, ""iterations"": 1}",0.8893883213327318,0.01499671499999522
+lfrtrain_mu04_s104,Leiden,"{""gamma"": 1.0, ""iterations"": 3}",0.9720067565115305,0.037933608000003005
+lfrtrain_mu04_s104,Leiden,"{""gamma"": 2.0, ""iterations"": 1}",0.9085685812080095,0.01595396499999424
+lfrtrain_mu04_s104,Leiden,"{""gamma"": 2.0, ""iterations"": 3}",0.9945984788764592,0.03842445600000133
+lfrtrain_mu04_s104,Leiden,"{""gamma"": 4.0, ""iterations"": 1}",0.9116013307813547,0.01611748000001967
+lfrtrain_mu04_s104,Leiden,"{""gamma"": 4.0, ""iterations"": 3}",0.9995488187448689,0.03864844799997513
+lfrtrain_mu04_s104,LabelProp,"{""thr"": ""default"", ""maxit"": 5}",0.7357286235046925,0.013711817000000792
+lfrtrain_mu04_s104,LabelProp,"{""thr"": ""default"", ""maxit"": 20}",0.738078773379107,0.01395476899998016
+lfrtrain_mu04_s104,LabelProp,"{""thr"": ""default"", ""maxit"": 50}",0.738078773379107,0.013953872000001866
+lfrtrain_mu04_s104,LabelProp,"{""thr"": ""default"", ""maxit"": 200}",0.738078773379107,0.015272389999978486
+lfrtrain_mu04_s104,LabelProp,"{""thr"": 0, ""maxit"": 5}",0.7357286235046925,0.014085884000024862
+lfrtrain_mu04_s104,LabelProp,"{""thr"": 0, ""maxit"": 20}",0.738078773379107,0.014119448999991846
+lfrtrain_mu04_s104,LabelProp,"{""thr"": 0, ""maxit"": 50}",0.738078773379107,0.01405123500001082
+lfrtrain_mu04_s104,LabelProp,"{""thr"": 0, ""maxit"": 200}",0.738078773379107,0.014253850999978113
+lfrtrain_mu04_s104,Louvain-own,"{""gamma"": 0.5}",0.8290264623054923,0.011309
+lfrtrain_mu04_s104,Louvain-own,"{""gamma"": 1.0}",0.9733447470547988,0.011294
+lfrtrain_mu04_s104,Louvain-own,"{""gamma"": 2.0}",0.9943177544892461,0.012402
+lfrtrain_mu04_s104,Louvain-own,"{""gamma"": 4.0}",0.9983343072894111,0.012535
+lfrtrain_mu04_s104,LabelProp-own,{},0.9965896287274779,0.015608
+lfrtrain_mu04_s105,Louvain,"{""gamma"": 0.5, ""refine"": false}",0.8426430818636583,0.01652423299998418
+lfrtrain_mu04_s105,Louvain,"{""gamma"": 0.5, ""refine"": true}",0.8429365815176334,0.019313444999994545
+lfrtrain_mu04_s105,Louvain,"{""gamma"": 1.0, ""refine"": false}",0.9816637234792553,0.016361497000019654
+lfrtrain_mu04_s105,Louvain,"{""gamma"": 1.0, ""refine"": true}",0.9819531863079167,0.019176515999987487
+lfrtrain_mu04_s105,Louvain,"{""gamma"": 2.0, ""refine"": false}",0.997081435807316,0.01633054399999878
+lfrtrain_mu04_s105,Louvain,"{""gamma"": 2.0, ""refine"": true}",0.9973733418039914,0.019195950000010953
+lfrtrain_mu04_s105,Louvain,"{""gamma"": 4.0, ""refine"": false}",0.9993475263086019,0.016402537000004713
+lfrtrain_mu04_s105,Louvain,"{""gamma"": 4.0, ""refine"": true}",0.9995059456754694,0.01907583600001317
+lfrtrain_mu04_s105,Leiden,"{""gamma"": 0.5, ""iterations"": 1}",0.6548739129826194,0.01696668700000714
+lfrtrain_mu04_s105,Leiden,"{""gamma"": 0.5, ""iterations"": 3}",0.766925704957255,0.036575301999988596
+lfrtrain_mu04_s105,Leiden,"{""gamma"": 1.0, ""iterations"": 1}",0.8643999063674824,0.014891488000017716
+lfrtrain_mu04_s105,Leiden,"{""gamma"": 1.0, ""iterations"": 3}",0.984472389456759,0.03739281900001856
+lfrtrain_mu04_s105,Leiden,"{""gamma"": 2.0, ""iterations"": 1}",0.8838646155030996,0.014835074000018267
+lfrtrain_mu04_s105,Leiden,"{""gamma"": 2.0, ""iterations"": 3}",0.9974823131944371,0.03721777999999176
+lfrtrain_mu04_s105,Leiden,"{""gamma"": 4.0, ""iterations"": 1}",0.887248323933452,0.01490229200001636
+lfrtrain_mu04_s105,Leiden,"{""gamma"": 4.0, ""iterations"": 3}",0.9990615366003176,0.037610251000018025
+lfrtrain_mu04_s105,LabelProp,"{""thr"": ""default"", ""maxit"": 5}",0.5455358876842125,0.01109273200000871
+lfrtrain_mu04_s105,LabelProp,"{""thr"": ""default"", ""maxit"": 20}",0.5443897413928016,0.011219170999993366
+lfrtrain_mu04_s105,LabelProp,"{""thr"": ""default"", ""maxit"": 50}",0.5443897413928016,0.011011731000024838
+lfrtrain_mu04_s105,LabelProp,"{""thr"": ""default"", ""maxit"": 200}",0.5443897413928016,0.011022117999999637
+lfrtrain_mu04_s105,LabelProp,"{""thr"": 0, ""maxit"": 5}",0.5455358876842125,0.010991502999985414
+lfrtrain_mu04_s105,LabelProp,"{""thr"": 0, ""maxit"": 20}",0.5443897413928016,0.011440070999981344
+lfrtrain_mu04_s105,LabelProp,"{""thr"": 0, ""maxit"": 50}",0.5443897413928016,0.011538634000004322
+lfrtrain_mu04_s105,LabelProp,"{""thr"": 0, ""maxit"": 200}",0.5443897413928016,0.011375206999986176
+lfrtrain_mu04_s105,Louvain-own,"{""gamma"": 0.5}",0.8330460464040339,0.011858
+lfrtrain_mu04_s105,Louvain-own,"{""gamma"": 1.0}",0.9858582923995804,0.011788
+lfrtrain_mu04_s105,Louvain-own,"{""gamma"": 2.0}",0.9974419519483259,0.013074
+lfrtrain_mu04_s105,Louvain-own,"{""gamma"": 4.0}",0.9985768699439426,0.013587
+lfrtrain_mu04_s105,LabelProp-own,{},0.9980506685293141,0.010748

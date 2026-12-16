@@ -1,0 +1,16 @@
+\begin{tabular}{llrrrr}\toprule
+Graph & Algorithm & Time (ms) & $Q$ & $k$ & NMI \\
+\midrule
+Amazon-Computers (held-out) & LabelProp & 24.3 [23.9--24.5] & 0.464 & 363 & 0.525 \\
+ & LabelProp-own & 44.9 [38.7--63.6] & 0.472 & 437 & 0.509 \\
+ & Louvain & 73.0 [72.8--73.1] & 0.620 & 341 & 0.521 \\
+ & Louvain-own & 43.8 [41.8--51.1] & 0.637 & 331 & 0.515 \\
+ & Leiden & 66.8 [66.1--71.4] & 0.640 & 331 & 0.531 \\
+\midrule
+MS-Physics (held-out) & LabelProp & 53.8 [50.1--55.5] & 0.507 & 665 & 0.372 \\
+ & LabelProp-own & 189.8 [173.0--226.4] & 0.337 & 1548 & 0.380 \\
+ & Louvain & 217.2 [214.6--219.4] & 0.664 & 52 & 0.402 \\
+ & Louvain-own & 203.2 [191.8--255.9] & 0.665 & 24 & 0.451 \\
+ & Leiden & 162.2 [161.0--188.2] & 0.688 & 25 & 0.488 \\
+\bottomrule
+\end{tabular}
