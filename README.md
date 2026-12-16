@@ -76,7 +76,7 @@ The project uses two types of network datasets:
 
 The additional dataset files used in the experiments are available here:
 
-**[Download Dataset]([ADD_GOOGLE_DRIVE_LINK_HERE](https://drive.google.com/file/d/1Yu5YFdiDIaL2ZF7BQcjQe3vDmLBp9IEt/view?usp=sharing])**
+**[Download Dataset](https://drive.google.com/file/d/1Yu5YFdiDIaL2ZF7BQcjQe3vDmLBp9IEt/view?usp=sharing)**
 
 Replace the placeholder above with the Google Drive sharing link to the dataset archive.
 
